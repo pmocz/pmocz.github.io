@@ -15,7 +15,7 @@ function draw() {
     {id:6,  shape:'circularImage', image:DIR+'blundell.jpg',    label:"K.M. Blundell",    myurl:"https://www2.physics.ox.ac.uk/contacts/people/blundell"},
     {id:7,  shape:'circularImage', image:DIR+'tmp.jpg',         label:"P.T. Goodall",     myurl:""},
     {id:8,  shape:'circularImage', image:DIR+'tmp.jpg',         label:"S.C. Chapman",     myurl:""},
-    {id:9,  shape:'circularImage', image:DIR+'tmp.jpg',         label:"D.J. Saika",       myurl:""},
+    {id:9,  shape:'circularImage', image:DIR+'tmp.jpg',         label:"D.J. Saikia",       myurl:""},
     {id:10, shape:'circularImage', image:DIR+'agreen.jpg',      label:"A. Green",         myurl:"https://www.aao.gov.au/science/research/staff/Andrew%20Green"},
     {id:11, shape:'circularImage', image:DIR+'malacari.jpg',    label:"M. Malacari",      myurl:"https://maxmalacari.com"},
     {id:12, shape:'circularImage', image:DIR+'glazebrook.jpg',  label:"K. Glazebrook",    myurl:"http://astronomy.swin.edu.au/~karl/Karl-Home/Home.html"},
@@ -556,7 +556,7 @@ function draw() {
   
   network.on("doubleClick", function (params) {
 	  var selected = this.getNodeAt(params.pointer.DOM);
-		var value = 'value3';
+		if (selected === undefined) return;
 		var gotourl = nodes[selected-1]["myurl"];
 		if (gotourl) {
 			window.location.assign(gotourl);
